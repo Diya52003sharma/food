@@ -18,11 +18,12 @@ export function Register() {
   const registerUser = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/user/register",
+        `${import.meta.env.VITE_API_URL}/user/register`,
         form
       )
       alert("Registered successfully")
       navigate("/login")
+      setForm(res.data.data)
     } catch (err) {
       alert(err.response?.data?.message || "Register failed")
     }
