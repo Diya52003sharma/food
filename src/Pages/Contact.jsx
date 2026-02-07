@@ -2,8 +2,47 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import img1 from "../assets/images/traditional-italian-food-world-tourism-day_23-2149114038.avif";
 import img2 from "../assets/images/hi7-food-delivery-suryapet-nvbk6vythv.avif";
+import { useState } from "react";
+import axios from "axios";
 
 export default function Contact() {
+  const [form,setForm]=useState(
+    {
+      name:"",
+      email:"",
+      phoneNumber:"",
+      message:""
+    }
+  )
+  const handle=(e)=>
+  {
+    setForm({...form,[e.target.name]:e.target.value})
+  }
+  const submit =async(e)=>
+  {
+    e.preventDefault();     
+    const data=
+    {
+      name:form.name,
+      email:form.email,
+      phoneNumber:form.phoneNumber,
+      message:form.message
+    }
+    console.log("sending",data);
+    try{
+      const res=await axios.post("http://localhost:3000/contacts/add",data)
+      console.log("contact added succssfully");
+      
+      console.log(res.data);
+      
+    }
+    catch(err)
+    {
+      console.log(err);
+      
+    }
+    
+  }
   return (
     <>
       {/* HERO SECTION */}
@@ -90,46 +129,43 @@ export default function Contact() {
             {/* FORM */}
             <form className="mt-8 space-y-6 max-w-3xl">
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid ">
                 <input
                   type="text"
-                  placeholder="First Name"
-                  className="border border-orange-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-orange-400"
+                  placeholder="Name"
+                  name="name"
+                  onChange={handle}
+                  className="border w-full border-orange-300 p-3 rounded-md  focus:outline-none focus:ring-2 focus:ring-orange-400"
                 />
-                <input
-                  type="text"
-                  placeholder="Last Name"
-                  className="border border-orange-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-orange-400"
-                />
+                
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <input
                   type="email"
-                  placeholder="Email Address"
+                  name="email"
+                  placeholder="Email Address" onChange={handle}
                   className="border border-orange-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-orange-400"
                 />
                 <input
                   type="tel"
-                  placeholder="Phone Number"
+                  name="phoneNumber"
+                  placeholder="Phone Number" onChange={handle}
                   className="border border-orange-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-orange-400"
                 />
               </div>
 
-              <input
-                type="text"
-                placeholder="Subject"
-                className="border border-orange-300 p-3 rounded-md w-full focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
+              
 
               <textarea
                 rows="5"
                 placeholder="Write your message here..."
+                name="message" onChange={handle}
                 className="border border-orange-300 p-3 rounded-md w-full resize-none focus:outline-none focus:ring-2 focus:ring-orange-400"
               ></textarea>
 
               <button
-                type=""
+                 onClick={submit}
                 className="bg-orange-600 text-white px-10 py-3 rounded-md hover:bg-orange-700 transition font-semibold"
               >
                 Submit Message

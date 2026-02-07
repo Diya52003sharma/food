@@ -16,6 +16,13 @@ import Contact from "./Pages/Contact";
 import AboutUs from "./Pages/Aboutus";
 import Chefs from "./Pages/Chef";
 import Gallerys from "./Pages/Gallery";
+import { Register } from "./Pages/Register";
+import { Add } from "./Hotel/Add";
+import { Get } from "./Hotel/Get";
+import { Food } from "./Restro/Food";
+import { Getall } from "./Restro/Getall";
+import { Update } from "./Hotel/update";
+import { Login } from "./Pages/Login";
 
 const App = () => {
   return (
@@ -24,6 +31,13 @@ const App = () => {
       <Routes>
         <Route path='/' element={<Main/>} ></Route>
         <Route path='/' element={<Layout/>} >
+        <Route path="/add" element={<Add />} />
+        <Route path="/addfood" element={<Food />} />
+        <Route path="/all" element={<Get />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/food/all" element={<Getall />} />
+        <Route path="/update/:id" element={<Update />} />
         <Route path="/menu" element={<Menu />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/reservation" element={<Resevation />} />
