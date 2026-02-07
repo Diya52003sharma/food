@@ -15,7 +15,7 @@ export function Login() {
   }
 
   const loginUser = async () => {
-    const res = await axios.post("http://localhost:5000/user/login", data)
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/user/login`, data)
     localStorage.setItem("token", res.data.token)
     navigate("/")
   }
